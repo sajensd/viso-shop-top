@@ -1,0 +1,535 @@
+body:has(.adm) {
+  margin: 0;
+  background: #f6f6fb;
+}
+.adm {
+  --ink: #221f31;
+  --sub: #69667a;
+  --line: #e6e5f0;
+  --accent: #6740d9;
+  color-scheme: light;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 70% 0%, #ebe7ff, transparent 45rem), #f6f6fb;
+  color: var(--ink);
+  font:
+    14px/1.5 "Manrope Variable",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  display: flex;
+}
+.adm * {
+  box-sizing: border-box;
+}
+.adm :is(h1, h2, h3, p) {
+  margin: 0;
+}
+.adm h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.adm h2 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.adm :is(small, .dim) {
+  color: var(--sub);
+  font-size: 13px;
+}
+.adm a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.adm label {
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.adm :is(input, textarea, select, button) {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: white;
+  color: inherit;
+  padding: 10px 12px;
+  line-height: 1.35;
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 14px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+}
+.adm :is(input, textarea, select) {
+  width: 100%;
+}
+.adm :focus-visible {
+  outline: 2px solid #9777fe;
+  outline-offset: 1px;
+}
+.adm textarea {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.5;
+}
+.adm label.check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+}
+.adm input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  accent-color: var(--accent);
+  margin: 0;
+  cursor: pointer;
+}
+.adm button,
+.adm .btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+  white-space: nowrap;
+}
+.adm button:hover {
+  background: #efebff;
+}
+.adm button:active {
+  transform: scale(0.97);
+}
+.adm button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.adm button.primary,
+.adm .btn {
+  color: white;
+  background: var(--accent);
+  border: 0;
+  padding: 11px 16px;
+  border-radius: 11px;
+}
+.adm button.primary:hover,
+.adm .btn:hover {
+  background: #5231bb;
+}
+.adm .danger {
+  color: #b82b43;
+}
+.adm svg {
+  flex-shrink: 0;
+}
+.adm aside {
+  background: #1e1b30;
+  color: white;
+  padding: 28px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 220px;
+  flex-shrink: 0;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  overflow: auto;
+}
+.adm .brand {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 0 12px;
+  letter-spacing: -1px;
+  font-size: 25px;
+  font-weight: 900;
+}
+.adm .brand small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #423963;
+  color: #e3ddff;
+}
+.adm nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.adm aside :is(button, a) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: none;
+  border: none;
+  color: #ccc7dc;
+  padding: 12px;
+  gap: 12px;
+  font-weight: 500;
+}
+.adm aside button:hover,
+.adm aside a:hover {
+  background: #ffffff0d;
+  color: white;
+}
+.adm aside button.on {
+  background: #734ce6;
+  color: white;
+  font-weight: 600;
+}
+.adm .foot {
+  margin-top: auto;
+}
+.adm main {
+  min-width: 0;
+  padding: clamp(18px, 3.8vw, 60px);
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+.adm .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.adm .between {
+  justify-content: space-between;
+}
+.adm .stack {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 17px;
+  align-content: start;
+}
+.adm .card,
+.adm .login {
+  background: #ffffffed;
+  border: 1px solid #fff;
+  box-shadow:
+    0 6px 26px #2c245407,
+    0 1px 3px #2c245407;
+  border-radius: 19px;
+  padding: clamp(15px, 2vw, 26px);
+  min-width: 0;
+}
+.adm .login {
+  width: min(410px, 94%);
+  margin: auto;
+  padding: 30px;
+}
+.adm .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.adm .wide {
+  grid-column: 1/-1;
+}
+.adm .tools input {
+  flex: 1;
+  min-width: min(100%, 180px);
+}
+.adm .tools select {
+  width: auto;
+}
+.adm .scroll {
+  overflow: auto;
+}
+.adm table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.adm :is(th, td) {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.adm th {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 500;
+}
+.adm td.wrap {
+  white-space: normal;
+  min-width: 140px;
+}
+.adm tr:last-child td {
+  border: 0;
+}
+.adm tr[data-open] {
+  cursor: pointer;
+}
+.adm tr[data-open]:hover {
+  background: #f8f6ff;
+}
+.adm .thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f3f2f8;
+}
+.adm .badge {
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 5px 10px;
+  color: #6045b9;
+  background: #eeeaff;
+}
+.adm .badge.green {
+  background: #dff7ee;
+  color: #12654d;
+}
+.adm .badge.gray {
+  color: #626073;
+  background: #f0f0f5;
+}
+.adm .empty {
+  text-align: center;
+  padding: 32px 0;
+  color: var(--sub);
+}
+.adm dialog {
+  border: 0;
+  background: white;
+  max-width: 96vw;
+  color: inherit;
+  width: 640px;
+  border-radius: 22px;
+  padding: 24px;
+  max-height: 93dvh;
+  box-shadow: 0 25px 100px #20154140;
+}
+.adm dialog::backdrop {
+  background: #17122b70;
+  backdrop-filter: blur(5px);
+}
+.adm .actions {
+  position: sticky;
+  bottom: -24px;
+  padding: 14px 0;
+  background: white;
+  border-top: 1px solid var(--line);
+}
+.adm .error {
+  color: #a72437;
+  background: #fff0f2;
+  border-radius: 12px;
+  padding: 12px;
+}
+.adm .notice {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  border-radius: 16px;
+  background: #241d3f;
+  color: white;
+  padding: 12px 18px;
+  box-shadow: 0 5px 15px #27153520;
+}
+.adm .kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+}
+.adm .kpis strong {
+  display: block;
+  font-size: clamp(20px, 1.9vw, 30px);
+  letter-spacing: -0.03em;
+}
+.adm .kpis .card:first-child {
+  background: linear-gradient(130deg, #6540d6, #926def);
+  color: white;
+}
+.adm .kpis .card:first-child small {
+  color: white;
+}
+.adm .bars {
+  display: flex;
+  height: 196px;
+  gap: 4px;
+  overflow-x: auto;
+  align-items: end;
+}
+.adm .bar {
+  flex: 1;
+  min-width: 36px;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 11px;
+  color: var(--sub);
+}
+.adm .bar i {
+  display: block;
+  width: 85%;
+  max-width: 70px;
+  border-radius: 6px;
+  background: linear-gradient(#9173ff, #d6c9ff);
+}
+.adm progress {
+  accent-color: var(--accent);
+  height: 12px;
+  max-width: 100%;
+}
+.adm .line {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.adm .variant {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr auto;
+  align-items: end;
+  gap: 6px;
+}
+.adm .photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.adm .photos button {
+  padding: 4px;
+}
+.adm .photos img {
+  height: 60px;
+  width: 60px;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  .adm {
+    display: block;
+  }
+  .adm aside {
+    width: 100%;
+    height: auto;
+    gap: 10px;
+    padding: 12px;
+    position: relative;
+  }
+  .adm .foot {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: flex;
+  }
+  .adm .foot :is(a, button) {
+    padding: 6px;
+    min-height: 34px;
+  }
+  .adm nav {
+    flex-direction: row;
+    overflow: auto;
+  }
+  .adm .brand {
+    padding: 0 6px;
+    font-size: 22px;
+  }
+  .adm nav button {
+    flex: none;
+    min-height: 36px;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .adm .login {
+    margin: 12vh auto 0;
+  }
+  .adm:has(.login) {
+    display: flex;
+  }
+  .adm :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 650px) {
+  .adm main {
+    padding: 18px 12px;
+  }
+  .adm .grid {
+    grid-template-columns: 100%;
+  }
+  .adm :is(td, th) {
+    padding: 11px 6px;
+  }
+  .adm .card,
+  .adm dialog {
+    padding: 14px;
+  }
+  .adm .actions {
+    bottom: -14px;
+  }
+  .adm .variant input {
+    padding: 8px 5px;
+  }
+  .adm .stack {
+    gap: 12px;
+  }
+  .adm .foot :is(button, a) {
+    font-size: 12px;
+  }
+  .adm .brand small {
+    display: none;
+  }
+}
+
+.adm dialog {
+  overscroll-behavior: contain;
+  scroll-padding-bottom: 90px;
+}
+.adm .scroll {
+  min-width: 0;
+}
+.adm .row > * {
+  min-width: 0;
+}
+.adm .row > :is(button, .btn) {
+  white-space: normal;
+}
+.adm dialog.compact .actions {
+  position: static;
+}
+.adm dialog.compact {
+  scroll-padding-bottom: 14px;
+}
+@media (max-width: 480px) {
+  .adm .variant {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  }
+  .adm .variant label:first-child {
+    grid-column: 1 / -1;
+  }
+  .adm .foot :is(a, button) {
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (update: slow) {
+  .adm :is(button, .btn) {
+    transition: none;
+  }
+  .adm button:active {
+    transform: none;
+  }
+}
+.low-effects .adm dialog::backdrop {
+  backdrop-filter: none;
+}
